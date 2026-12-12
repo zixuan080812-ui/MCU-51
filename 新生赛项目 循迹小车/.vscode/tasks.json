@@ -1,0 +1,86 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Keil: 编译",
+      "type": "process",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "build.bat"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/.vscode"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": {
+        "owner": "keil-c51",
+        "fileLocation": [
+          "autoDetect",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^(.*?)\\((\\d+)\\):\\s+(error|warning)\\s+(C\\d+):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "severity": 3,
+          "code": 4,
+          "message": 5
+        }
+      }
+    },
+    {
+      "label": "Keil: 全部重新编译",
+      "type": "process",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "build.bat",
+        "rebuild"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/.vscode"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": {
+        "owner": "keil-c51",
+        "fileLocation": [
+          "autoDetect",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^(.*?)\\((\\d+)\\):\\s+(error|warning)\\s+(C\\d+):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "severity": 3,
+          "code": 4,
+          "message": 5
+        }
+      }
+    },
+    {
+      "label": "打开 Keil uVision",
+      "type": "process",
+      "command": "D:\\Apps\\Keil5 C51\\UV4\\UV4.exe",
+      "args": [
+        "project.uvproj"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

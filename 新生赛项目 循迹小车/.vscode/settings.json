@@ -1,0 +1,16 @@
+{
+  "C_Cpp.default.includePath": [
+    "${workspaceFolder}/**",
+    "D:/Apps/Keil5 C51/C51/INC",
+    "D:/Apps/Keil5 C51/C51/INC/Atmel"
+  ],
+  "C_Cpp.default.defines": [
+    "__C51__"
+  ],
+  "C_Cpp.errorSquiggles": "disabled",
+  "files.encoding": "utf8",
+  "files.eol": "\r\n",
+  "editor.insertSpaces": false,
+  "editor.tabSize": 4,
+  "editor.detectIndentation": false
+}

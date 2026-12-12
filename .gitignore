@@ -1,0 +1,28 @@
+# Keil C51 构建产物（编译生成，不入库）
+Objects/
+Listings/
+*.obj
+*.lst
+*.m51
+*.hex
+*.lnp
+*.build_log.htm
+*.uvopt
+*.uvgui.*
+*.bak
+*.dep
+*.__i
+*._ia
+*.SBR
+*.abs
+*.map
+*.omf
+*.plg
+*.crf
+*.d
+*.o
+
+# 系统/编辑器
+Thumbs.db
+desktop.ini
+.DS_Store

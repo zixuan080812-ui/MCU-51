@@ -1,0 +1,38 @@
+{
+    "configurations": [
+        {
+            "name": "project_Target 1",
+            "includePath": [
+                "D:\\Apps\\Keil5 C51\\C51\\INC",
+                "d:\\MCU\\新生赛项目 循迹小车",
+                "${default}"
+            ],
+            "defines": [
+                "__C51__",
+                "__VSCODE_C51__",
+                "reentrant=",
+                "compact=",
+                "small=",
+                "large=",
+                "data=",
+                "idata=",
+                "pdata=",
+                "bdata=",
+                "xdata=",
+                "code=",
+                "bit=char",
+                "sbit=char",
+                "sfr=char",
+                "sfr16=int",
+                "sfr32=int",
+                "interrupt=",
+                "using=",
+                "_at_=",
+                "_priority_=",
+                "_task_="
+            ],
+            "intelliSenseMode": "${default}"
+        }
+    ],
+    "version": 4
+}
