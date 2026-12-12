@@ -26,8 +26,6 @@ STC89C52RC 学习与竞赛代码合集（Keil C51 工程）。
 
 构建产物（Objects/、Listings/、*.hex 等）已由 .gitignore 排除，仓库只保留源码与工程文件。
 
+## 自动同步
 
-
-
-
-
+本仓库由 `D:\Work\mcu-autopush.ps1` 定时自动提交推送，每 10 分钟检查一次改动。
