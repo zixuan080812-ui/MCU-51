@@ -3,6 +3,7 @@
 #include "TIMER0.h"
 #include "MOTOR.h"
 #include "INFRARED.H"
+#include "CONTROL.H"
 
 unsigned char dat;
 void main()
@@ -17,6 +18,7 @@ void main()
 	{
 		deviation = Sensor_GetDeviation();
 		OLED_ShowSignedNum(1, 1, deviation, 1);
+		Motor_Control(deviation); 
 	}
 }
 

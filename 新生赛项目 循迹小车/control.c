@@ -13,7 +13,7 @@ void Motor_Control(char deviation)
 	left = BASE + turn;	 // 线偏左(deviation<0) → 左轮慢
 	right = BASE - turn; // → 右轮快 → 左转
 
-	if (left < 0) //划定上下限
+	if (left < 0)    //划定上下限
 		left = 0;
 	if (left > 50)
 		left = 50;

@@ -18,10 +18,10 @@ unsigned char dutyL , dutyR;
   */
 void Motor_Init() 
 {
-	AIN1=0;
-	AIN2=1;
-	BIN1=0;
-	BIN2=1;
+	AIN1=1;
+	AIN2=0;
+	BIN1=1;
+	BIN2=0;
 	Motor_Speed(25,25);
 }
 
