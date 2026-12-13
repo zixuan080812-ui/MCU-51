@@ -13,9 +13,9 @@ void Timer0Init(void)
 	TH0 = 0xFF;		//设置定时初值
 	TF0 = 0;		//清除TF0标志
 	TR0 = 1;		//定时器0开始计时
-	ET0=1;
-	EA=1;
-	PT0=0;
+	ET0=1;          //开定时器0中断
+	EA=1;           //开总中断
+	PT0=0;          //定时器0为低优先级
 }
 /*定时器中断函数模板
 void Timer_0Routine() interrupt 1
