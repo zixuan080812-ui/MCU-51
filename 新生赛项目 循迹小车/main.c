@@ -12,7 +12,7 @@ void main()
 	 Sensor_Init();
 	 while(1)
 	{
-		Sensor_Read();
+		Sensor_GetDeviation();
 	}
 }
 

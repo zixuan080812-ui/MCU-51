@@ -3,25 +3,26 @@
 
 void Sensor_Init()
 {
-	P2 |= 0xFC; // 1111 1100  红外传感器 引脚 P2^2~P2^7
+	P2 |= 0xFC; // 1111 1100  红外传感器 引脚 P2^7~P2^2
 }
 
-char Sensor_GetError(void)
+char Sensor_GetDeviation(void)
 {
-	static char last_error = 0; // 记住上次的偏差（全白/全黑时用）
+	static char last_error = 0; // 记住上次的偏差（全白 全黑时用 仅为直线出现断路适用 或 丢线时都先保持上次方向）
 	unsigned char state;		// 状态
-	char sum = 0, cnt = 0, err; // 号码牌之和、举牌人数、算出的偏差
+	char sum = 0, cnt = 0;
+	char err;
 
-	s = (P2 >> 2) & 0x3F; // 六只眼睛看脚下
+	state = (P2 >> 2) & 0x3F; // 六只眼睛看脚下 0011 1111
 
-	if (state == 0x3F || state == 0x00) // 全白丢线 / 全黑十字
-		return last_error;				// 用上次的，别乱跳
+	if (state == 0x3F || state == 0x00) // 全白或全黑
+		return last_error;				
 
-	if ((state & 0x20) == 0)
+	if ((state & 0x20) == 0) // 最左 加权平均 通过按位与 进行逐位计算
 	{
 		sum -= 3;
 		cnt++;
-	} // 最左  加权平均
+	}
 	if ((state & 0x10) == 0)
 	{
 		sum -= 2;
@@ -42,13 +43,13 @@ char Sensor_GetError(void)
 		sum += 2;
 		cnt++;
 	}
-	if ((state & 0x01) == 0)
+	if ((state & 0x01) == 0) // 最右
 	{
 		sum += 3;
 		cnt++;
-	} // 最右
+	}
 
 	err = sum / cnt;
-	last_error = err; // 记下来，备用
-	return err;		  // 把偏差交回去
+	last_error = err; // 记录上次的偏差
+	return err;		  
 }
