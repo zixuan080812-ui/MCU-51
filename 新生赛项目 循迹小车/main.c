@@ -7,18 +7,22 @@
 unsigned char dat;
 void main()
 {
-	 Timer0Init();
-	 Motor_Init();
-	 Sensor_Init();
-	 while(1)
+	char deviation;
+	Timer0Init();
+	Motor_Init();
+	Sensor_Init();
+	OLED_Init();
+	deviation = Sensor_GetDeviation();
+	while (1)
 	{
 		Sensor_GetDeviation();
+		OLED_ShowSignedNum(1, 1, deviation, 1);
 	}
 }
 
-void Timer_0Routine() interrupt 1  //中断函数 100us
+void Timer_0Routine() interrupt 1 // 中断函数 100us
 {
-	TL0 = 0xA4;		
+	TL0 = 0xA4;
 	TH0 = 0xFF;
 	Motor_PWM();
 }

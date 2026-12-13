@@ -13,7 +13,7 @@ char Sensor_GetDeviation(void)
 	char sum = 0, cnt = 0;
 	char err;
 
-	state = (P2 >> 2) & 0x3F; // 六只眼睛看脚下 0011 1111
+	state = (P2 >> 2) & 0x3F; //  明确六位 防止高位混入
 
 	if (state == 0x3F || state == 0x00) // 全白或全黑
 		return last_error;				
