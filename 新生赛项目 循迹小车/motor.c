@@ -12,22 +12,22 @@ sbit BIN2=P1^5;
 unsigned char cnt; 
 unsigned char dutyL , dutyR;
 /**
-  * @brief    设置步进电机正转
+  * @brief      设置直流电机正转
   * @param 		PWMA PWMB的占空比
   * @retval  	无
   */
 void Motor_Init() 
 {
-	AIN1=1;
-	AIN2=0;
-	BIN1=1;
-	BIN2=0;
+	AIN1=0;
+	AIN2=1;
+	BIN1=0;
+	BIN2=1;
 	Motor_Speed(25,25);
 }
 
 /**
-  * @brief    设置步进电机左右轮的空占比 即速度
-	* @param 		左右轮的空占比
+  * @brief      设置步进电机左右轮的空占比 即速度
+  * @param 		左右轮的空占比
   * @retval  	左右轮的空占比
   */
 void Motor_Speed(unsigned char left,unsigned char right)
@@ -37,7 +37,7 @@ void Motor_Speed(unsigned char left,unsigned char right)
 }
 
 /**
-  * @brief    设置PWMA PWMB
+  * @brief      设置PWMA PWMB
   * @param 		无
   * @retval  	无
   */

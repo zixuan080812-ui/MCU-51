@@ -12,10 +12,10 @@ void main()
 	Motor_Init();
 	Sensor_Init();
 	OLED_Init();
-	deviation = Sensor_GetDeviation();
+	
 	while (1)
 	{
-		Sensor_GetDeviation();
+		deviation = Sensor_GetDeviation();
 		OLED_ShowSignedNum(1, 1, deviation, 1);
 	}
 }
