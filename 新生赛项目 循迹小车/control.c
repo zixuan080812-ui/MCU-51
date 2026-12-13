@@ -2,16 +2,16 @@
 #include "CONTROL.H"
 #include "MOTOR.H"
 
-#define BASE 25 // 基础占空比(0~50)
-#define KP 6	// 比例系数，跑起来再调
+#define BASE 8 // 基础占空比(0~50)
+#define KP 2	// 比例系数，跑起来再调
 
 void Motor_Control(char deviation)
 {
 	int turn, left, right;
 
 	turn = KP * deviation;  
-	left = BASE + turn;	 // 线偏左(deviation<0) → 左轮慢
-	right = BASE - turn; // → 右轮快 → 左转
+	left = BASE - turn;	 // 线偏左(deviation<0) → 左轮慢
+	right = BASE + turn; // → 右轮快 → 左转
 
 	if (left < 0)    //划定上下限
 		left = 0;

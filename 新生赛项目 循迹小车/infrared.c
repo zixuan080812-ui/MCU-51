@@ -15,9 +15,11 @@ char Sensor_GetDeviation(void)
 
 	state = (P2 >> 2) & 0x3F; //  明确六位 防止高位混入
 
-	if (state == 0x3F || state == 0x00) // 全白或全黑
-		return last_error;				
-
+	if (state == 0x00) // 全白 = 丢线了
+		return 0;	   // 回正直行找线，不再猛冲加速
+	if (state == 0x3F) // 全黑 = 横向线/T型停车
+		return last_error;
+		
 	if ((state & 0x20) == 0) // 最左 加权平均 通过按位与 进行逐位计算
 	{
 		sum -= 3;
@@ -51,5 +53,5 @@ char Sensor_GetDeviation(void)
 
 	err = sum / cnt;
 	last_error = err; // 记录上次的偏差
-	return err;		  
+	return err;
 }

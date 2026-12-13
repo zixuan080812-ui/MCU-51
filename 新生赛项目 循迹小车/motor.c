@@ -18,15 +18,15 @@ unsigned char dutyL , dutyR;
   */
 void Motor_Init() 
 {
-	AIN1=1;
-	AIN2=0;
-	BIN1=1;
-	BIN2=0;
-	Motor_Speed(25,25);
+	AIN1=0;
+	AIN2=1;
+	BIN1=0;
+	BIN2=1;
+	Motor_Speed(8,8);
 }
 
 /**
-  * @brief      设置步进电机左右轮的空占比 即速度
+  * @brief      设置直流电机左右轮的空占比 即速度
   * @param 		左右轮的空占比
   * @retval  	左右轮的空占比
   */
