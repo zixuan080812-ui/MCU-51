@@ -17,7 +17,7 @@ void main()
 	while (1)
 	{
 		deviation = Sensor_GetDeviation();
-		OLED_ShowSignedNum(1, 1, deviation, 1);
+		//OLED_ShowSignedNum(1, 1, deviation, 1); 
 		Motor_Control(deviation); 
 	}
 }
