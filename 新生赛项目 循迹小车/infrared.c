@@ -12,16 +12,16 @@ void Sensor_Init()
 }
 
 /**
-  * @brief      读六路传感器并加权计算循迹偏差
+  * @brief      读六路传感器并加权计算循迹误差
   * @param 		无
-  * @retval  	偏差(-3~+3)：负=线偏左，正=线偏右，0=居中/丢线
+  * @retval  	误差(-3~+3)：负=线偏左，正=线偏右，0=居中/丢线
   */
-char Sensor_GetDeviation(void)
+char Sensor_GetError(void)
 {
-	static char last_error = 0; // 记住上次的偏差（全白 全黑时用 仅为直线出现断路适用 或 丢线时都先保持上次方向）
+	static char last_error = 0; // 记住上次的误差（全黑丢线时先保持上次方向）
 	unsigned char state;		// 状态
 	char sum = 0, cnt = 0;      
-	char err;                  
+	char error;                  
 
 	state = (P2 >> 2) & 0x3F; //  明确六位 防止高位混入
 
@@ -62,7 +62,7 @@ char Sensor_GetDeviation(void)
 		cnt++;
 	}
 
-	err = sum / cnt;       // 加权平均，整数除法截断小数
-	last_error = err; // 记录上次的偏差
-	return err;
+	error = sum / cnt;       // 加权平均，整数除法截断小数
+	last_error = error;      // 记录上次的误差
+	return error;
 }

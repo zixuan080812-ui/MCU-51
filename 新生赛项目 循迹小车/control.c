@@ -1,29 +1,29 @@
 #include <REGX52.H>
 #include "CONTROL.H"
 #include "MOTOR.H"
+#include "INFRARED.H"
 
 #define BASE 8      // 基础占空比(0~50)
 #define KP 2        // 比例系数P 可调节转向灵敏性
-#define KD 3        // 微分系数D 
+#define KD 1        // 微分系数D 
 #define TURN_MAX 12 // 转向量上限
 
 /**
-  * @brief      循迹PD差速控制：由偏差算左右轮占空比，让车追着黑线走
-  * @param 		deviation 六路加权偏差(-3~+3)，负=线偏左，正=线偏右
+  * @brief      循迹PD差速控制：由误差算左右轮占空比，让车追着黑线走
+  * @param 		error 六路加权误差(-3~+3)，负=线偏左，正=线偏右
   * @retval  	无
   */
-
-  void Motor_Control(char deviation)
+void Motor_Control(char error)
 {
-	static int last_dev = 0; // 上次的偏差
-	int p_term, d_term;      // P项、D项，分开算便于单独调参和看效果
+	static int last_error = 0; // 上次的误差
+	int turn_p, turn_d;        // P给出的转向量、D给出的转向量
 	int turn, left, right; 
 
-	p_term = KP * deviation;              // P项：现在偏了多少
-	d_term = KD * (deviation - last_dev); // D项：偏差变化得多快
-	last_dev = deviation;                 // 更新"上次"
+	turn_p = KP * error;                  // P：现在偏了多少
+	turn_d = KD * (error - last_error);   // D：误差变化得多快
+	last_error = error;                   // 更新"上次"
 
-	turn = p_term + d_term; //转向量
+	turn = turn_p + turn_d; // 总转向量
 
 	if (turn > TURN_MAX)  turn = TURN_MAX;  // 限幅
 	if (turn < -TURN_MAX) turn = -TURN_MAX;
@@ -37,4 +37,18 @@
 	if (right > 50) right = 50;
 
 	Motor_Speed((unsigned char)left, (unsigned char)right); // 电机驱动
+}
+
+/**
+  * @brief      10ms：读一次传感器，跑一次PD
+  * @param 		无
+  * @retval  	无
+  * @note       由Timer1中断每10ms调用一次
+  */
+void Control_Tick()
+{
+	char error;
+
+	error = Sensor_GetError(); // 读六路传感器算误差
+	Motor_Control(error);      // PD算完写占空比
 }

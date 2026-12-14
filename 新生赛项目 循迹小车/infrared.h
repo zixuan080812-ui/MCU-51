@@ -2,6 +2,6 @@
 #define __INFRARED_H__
 
 void Sensor_Init();
-char Sensor_GetDeviation();
+char Sensor_GetError();
 
 #endif
