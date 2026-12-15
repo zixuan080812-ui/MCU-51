@@ -22,7 +22,7 @@ void Motor_Init()
 	AIN2=1;
 	BIN1=0;   // 右轮正转
 	BIN2=1;
-	Motor_Speed(8,8); // 初始两轮占空比
+	Motor_Speed(12,12); // 初始两轮占空比
 }
 
 /**
@@ -35,24 +35,4 @@ void Motor_Speed(unsigned char left,unsigned char right)
 {
 	dutyL = left;  
 	dutyR = right;
-}
-
-/**
-  * @brief      设置PWMA PWMB
-  * @param 		无
-  * @retval  	无
-  */
-void Motor_PWM()
-{
-	cnt++;
-	cnt %= 51;       
-	if(cnt > dutyL)  
-		PWMA = 0;
-	else
-		PWMA = 1;
-	if(cnt > dutyR)
-		PWMB = 0;
-	else
-		PWMB = 1;
-
 }

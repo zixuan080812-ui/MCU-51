@@ -3,9 +3,9 @@
 #include "MOTOR.H"
 #include "INFRARED.H"
 
-#define BASE 8      // 基础占空比(0~50)
-#define KP 2        // 比例系数P 可调节转向灵敏性
-#define KD 1        // 微分系数D 
+#define BASE 12     // 基础占空比(0~50)
+#define KP 4        // 比例系数P 可调节转向灵敏性
+#define KD 2        // 微分系数D 
 #define TURN_MAX 12 // 转向量上限
 
 /**
@@ -15,9 +15,9 @@
   */
 void Motor_Control(char error)
 {
-	static int last_error = 0; // 上次的误差
-	int turn_p, turn_d;        // P给出的转向量、D给出的转向量
-	int turn, left, right; 
+	static char last_error = 0; // 上次的误差
+	char turn_p, turn_d;       // P给出的转向量、D给出的转向量
+	char turn, left, right; 
 
 	turn_p = KP * error;                  // P：现在偏了多少
 	turn_d = KD * (error - last_error);   // D：误差变化得多快
@@ -43,12 +43,17 @@ void Motor_Control(char error)
   * @brief      10ms：读一次传感器，跑一次PD
   * @param 		无
   * @retval  	无
-  * @note       由Timer1中断每10ms调用一次
+  * @note       由主循环每10ms调用一次（Timer1中断只置 flag_10ms 标志）
   */
 void Control_Tick()
 {
 	char error;
 
 	error = Sensor_GetError(); // 读六路传感器算误差
+	if (error == ERR_LOST)    // 连续丢线太久：停车等待找回
+	{
+		Motor_Speed(0, 0);
+		return;
+	}
 	Motor_Control(error);      // PD算完写占空比
 }
