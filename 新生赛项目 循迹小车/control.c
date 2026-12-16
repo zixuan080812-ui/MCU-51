@@ -4,13 +4,13 @@
 #include "INFRARED.H"
 
 #define BASE 12     // 基础占空比(0~50)
-#define KP 4        // 比例系数P 可调节转向灵敏性
-#define KD 2        // 微分系数D 
+#define KP 2        // 比例系数P
+#define KD 1        // 微分系数D
 #define TURN_MAX 12 // 转向量上限
 
 /**
-  * @brief      循迹PD差速控制：由误差算左右轮占空比，让车追着黑线走
-  * @param 		error 六路加权误差(-3~+3)，负=线偏左，正=线偏右
+  * @brief    循迹PD控制
+  * @param 		error 即六路加权误差(-6~+6，单位0.5)
   * @retval  	无
   */
 void Motor_Control(char error)
@@ -21,7 +21,9 @@ void Motor_Control(char error)
 
 	turn_p = KP * error;                  // P：现在偏了多少
 	turn_d = KD * (error - last_error);   // D：误差变化得多快
-	last_error = error;                   // 更新"上次"
+	if (turn_d > 4)  turn_d = 4;           // D项限幅
+	if (turn_d < -4) turn_d = -4;
+	last_error = error;                   // 更新last_error
 
 	turn = turn_p + turn_d; // 总转向量
 
@@ -31,18 +33,18 @@ void Motor_Control(char error)
 	left  = BASE - turn; 
 	right = BASE + turn;
 
-	if (left < 0)  left = 0;  
-	if (left > 50) left = 50;
-	if (right < 0)  right = 0;
-	if (right > 50) right = 50;
+	if (left < -50)  left = -50;
+	if (left > 50)   left = 50;
+	if (right < -50) right = -50;
+	if (right > 50)  right = 50;
 
-	Motor_Speed((unsigned char)left, (unsigned char)right); // 电机驱动
+	Motor_Drive(left, right); 
 }
 
 /**
   * @brief      10ms：读一次传感器，跑一次PD
-  * @param 		无
-  * @retval  	无
+  * @param 		  无
+  * @retval  	  无
   * @note       由主循环每10ms调用一次（Timer1中断只置 flag_10ms 标志）
   */
 void Control_Tick()
@@ -52,7 +54,7 @@ void Control_Tick()
 	error = Sensor_GetError(); // 读六路传感器算误差
 	if (error == ERR_LOST)    // 连续丢线太久：停车等待找回
 	{
-		Motor_Speed(0, 0);
+		Motor_Drive(0, 0);
 		return;
 	}
 	Motor_Control(error);      // PD算完写占空比
