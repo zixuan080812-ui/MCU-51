@@ -15,7 +15,7 @@ const char code err_table[64] = {
 	3, 1, 2, 0, 3, 1, 2, -2, 4, 3, 4, 2, 5, 4, 6, 0};
 
 /**
- * @brief       红外传感器初始
+ * @brief       红外传感器初始化
  * @param 		无
  * @retval  	无
  */
@@ -27,13 +27,13 @@ void Sensor_Init()
 /**
  * @brief      读六路传感器并查表得到循迹误差
  * @param 	   无
- * @retval     误差(-6~+6，单位0.5)：正=线偏左(bit0在最左)，负=线偏右(bit5在最右)，0=居中/丢线
+ * @retval     误差(-6~+6，单位0.5)：正=线偏左(bit0在最左)，负=线偏右(bit5在最右)，0=居中；丢线时返回上次非零误差或 ERR_LOST
  */
 char Sensor_GetError(void)
 {
 	static char last_dir = 0;		   // 记住最后一次非零误差的方向（丢线时优先用它）
 	static unsigned char lost_cnt = 0; // 连续丢线计数
-	unsigned char state;			   // 状态
+	unsigned char state;			   // 六路电平组合，bit0~bit5 对应最左~最右
 	char error;
 
 	state = (P2 >> 2) & 0x3F; // 明确六位 防止高位混入
@@ -43,7 +43,7 @@ char Sensor_GetError(void)
 		if (lost_cnt < LOST_MAX)
 			lost_cnt++;
 		if (lost_cnt >= LOST_MAX)
-			return ERR_LOST; // 丢线太久 即交给控制停车
+			return ERR_LOST; // 丢线太久：返回 ERR_LOST 交给状态机处理
 		return last_dir;	 // 短暂丢线：保持最后一次看到线的方向
 	}
 

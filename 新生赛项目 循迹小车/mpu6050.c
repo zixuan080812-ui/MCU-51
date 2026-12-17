@@ -238,7 +238,7 @@ void MPU6050_CalibrateBias(unsigned char n)
 
 /**
  * @brief  10ms 节拍采样一次：读 yaw 轴原始值 → 减零偏 → 累加
- *         在 Timer1 中断里每 GYRO_DT_MS 毫秒调一次，不受主循环刷 OLED 阻塞影响。
+ *         在 Timer1 中断里每 GYRO_DT_MS 毫秒调一次，不受主循环其他耗时任务阻塞影响。
  *         这里只做乘加，不做除法：角度增量(0.01°) = rate × dt_ms / 1310，
  *         把分子累加起来，主循环读角度时再一次性除。
  */
@@ -268,7 +268,7 @@ long MPU6050_GetAngleX100(void)
 }
 
 /**
- * @brief  读当前 yaw 轴的零偏（原始 LSB），仅供调试显示
+ * @brief  读当前 yaw 轴的零偏（原始 LSB），仅供调试观察（当前主流程未调用）
  */
 long MPU6050_GetBiasRaw(void)
 {

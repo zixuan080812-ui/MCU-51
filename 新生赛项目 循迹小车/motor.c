@@ -9,26 +9,35 @@ sbit PWMB = P1 ^ 1;
 sbit BIN1 = P1 ^ 4;
 sbit BIN2 = P1 ^ 5;
 
-unsigned char pwmCount;			// PWM 计数器 0~49
-unsigned char leftPWM, rightPWM; // 左右轮占空比
+volatile unsigned char pwmCount;			// PWM 计数器 0~49
+volatile unsigned char leftPWM, rightPWM; // 左右轮占空比
 /**
- * @brief      电机初始化：设方向脚为正转，给初始占空比
- * @param 		无
- * @retval  	无
+ * @brief      电机初始化：方向脚全部拉低，停机
  */
 void Motor_Init()
 {
 	AIN1 = 0;
-	AIN2 = 1;
+	AIN2 = 0;
 	BIN1 = 0;
-	BIN2 = 1;
-	Motor_Drive(12, 12); // 初始两轮占空比
+	BIN2 = 0;
+	Motor_Stop();
 }
 
 /**
- * @brief      设置直流电机左右轮的空占比 即速度
- * @param 		left  左轮占空比(0~50)
- * @param 		right 右轮占空比(0~50)
+ * @brief      立即停机：占空比清零并拉低 PWMA/PWMB
+ */
+void Motor_Stop(void)
+{
+	leftPWM = 0;
+	rightPWM = 0;
+	PWMA = 0;
+	PWMB = 0;
+}
+
+/**
+ * @brief      设置左右轮占空比与转向
+ * @param 		left  左轮占空比(-50~50，负=反转)
+ * @param 		right 右轮占空比(-50~50，负=反转)
  * @retval  	无
  */
 

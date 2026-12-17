@@ -13,7 +13,7 @@ static char g_last_err = 0;            // 最后一次非零误差，丢线前�
 static unsigned int g_corner_ticks = 0;// 直角弯硬转找线拍数（10ms/拍）
 
 /**
-  * @brief    循迹PD控制
+  * @brief      循迹PD控制
   * @param 		error 即六路加权误差(-6~+6，单位0.5)
   * @retval  	无
   */
@@ -23,7 +23,7 @@ void Motor_Control(char error)
 	char turn_p, turn_d;       // P给出的转向量、D给出的转向量
 	char turn, left, right; 
 
-	turn_p = KP * error;                  // P：现在偏了多少
+	turn_p = KP * error;                  // P：按当前偏差给转向量
 	turn_d = KD * (error - last_error);   // D：误差变化得多快
 	if (turn_d > 4)  turn_d = 4;           // D项限幅
 	if (turn_d < -4) turn_d = -4;
@@ -47,10 +47,10 @@ void Motor_Control(char error)
 }
 
 /**
-  * @brief      10ms：读一次传感器，跑一次PD
+  * @brief      10ms 状态机：循迹 PD / 直角弯硬转找线
   * @param 		  无
   * @retval  	  无
-  * @note       由主循环每10ms调用一次（Timer1中断只置 flag_10ms 标志）
+  * @note       由主循环每10ms调用一次（Timer1中断只负责采样累加并置 flag_10ms 标志）
   */
 void Control_Tick()
 {

@@ -5,7 +5,7 @@
  * @brief    定时器1初始化 10ms@11.0592MHz
  * @param 		无
  * @retval  	无
- * @note     定时器0的100us中断专管PWM（高优先级）；定时器1的10ms中断只置节拍标志（低优先级）
+ * @note     定时器0的100us中断专管PWM（高优先级）；定时器1的10ms中断做陀螺仪采样累加并置节拍标志（低优先级）
  *           主循环看到 flag_10ms 才跑一次 Control_Tick，中断里不再做 PD 计算
  */
 void Timer1Init(void)
