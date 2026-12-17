@@ -1,7 +1,7 @@
 #include <REGX52.H>
 #include "INFRARED.H"
 
-#define LOST_MAX 60 // 连续丢线 60 次(600ms)判定彻底丢线（弯道丢线要留足找线时间）
+#define LOST_MAX 20 // 连续丢线 20 次(200ms)判定彻底丢线
 
 /**
  * @brief      64 种传感器状态 → 误差(-6~+6，单位0.5) 的查表
@@ -38,18 +38,19 @@ char Sensor_GetError(void)
 
 	state = (P2 >> 2) & 0x3F; // 明确六位 防止高位混入
 
-	if (state == 0x3F) // 全白 = 丢线
+	if (state == 0x3F) // 全白 即丢线时
 	{
 		if (lost_cnt < LOST_MAX)
 			lost_cnt++;
 		if (lost_cnt >= LOST_MAX)
-			return ERR_LOST; // 丢线太久(600ms)：交给控制停车
+			return ERR_LOST; // 丢线太久 即交给控制停车
 		return last_dir;	 // 短暂丢线：保持最后一次看到线的方向
 	}
 
 	lost_cnt = 0; // 重新看到线，计数清零
 
-	error = err_table[state]; // 查表：省掉六路加权和除法
+	error = err_table[state]; // 查表 获取误差
+	
 	if (error != 0)
 		last_dir = error; // 记下最后一次非零方向
 	return error;

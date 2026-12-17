@@ -428,6 +428,26 @@
               <FileType>5</FileType>
               <FilePath>.\control.h</FilePath>
             </File>
+            <File>
+              <FileName>mpu6050.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\mpu6050.c</FilePath>
+            </File>
+            <File>
+              <FileName>mpu6050.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\mpu6050.h</FilePath>
+            </File>
+            <File>
+              <FileName>GyroTurn.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\GyroTurn.c</FilePath>
+            </File>
+            <File>
+              <FileName>GyroTurn.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\GyroTurn.h</FilePath>
+            </File>
           </Files>
         </Group>
       </Groups>

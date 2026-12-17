@@ -244,7 +244,7 @@ void OLED_ShowString(unsigned char Line, unsigned char Column, char *String)
 void OLED_ShowNum(unsigned char Line, unsigned char Column, unsigned int Number, unsigned char Length)
 {
 	unsigned char i;
-	unsigned int Pow = 1;
+	unsigned long Pow = 1;   /* 16位装不下10^5=100000，显示6位会溢出，改32位 */
 	for(i = 1; i < Length; i++) Pow *= 10;
 	for(i = 0; i < Length; i++)
 	{
